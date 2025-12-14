@@ -337,6 +337,31 @@ def cycle_monitors(winman: WindowManager,  # pylint: disable=too-many-arguments
     winman.reposition(win, None, new_mon_geom, keep_maximize=True)
 
 
+@commands.add('monitor-with-mouse')
+def move_to_pointer_monitor(winman: WindowManager,
+                            win: Wnck.Window,
+                            state: Dict[str, Any]) -> None:
+    """Move the active window to the monitor containing the mouse pointer.
+
+    :param win: The window to operate on.
+    :param state: Unused
+
+    .. note:: Requires GTK 3.20+ for the ``Gdk.Display.get_default_seat()``
+              API.
+    """
+    pointer_mon_id, pointer_mon_geom = winman.get_monitor_at_pointer()
+    current_mon_id, _ = winman.get_monitor(win)
+
+    # Only move if pointer is on a different monitor
+    if pointer_mon_id != current_mon_id:
+        logging.debug("Moving window from monitor %s to monitor %s",
+                      current_mon_id, pointer_mon_id)
+        winman.reposition(win, None, pointer_mon_geom, keep_maximize=True)
+    else:
+        logging.debug("Window already on monitor %s with pointer",
+                      current_mon_id)
+
+
 @commands.add('monitor-switch-all', force_wrap=True)
 @commands.add('monitor-prev-all', -1)
 @commands.add('monitor-next-all', 1)

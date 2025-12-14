@@ -30,6 +30,7 @@ monitor-next
 monitor-prev
 monitor-switch
 monitor-prev
+monitor-with-mouse
 
 bottom
 bottom-left
