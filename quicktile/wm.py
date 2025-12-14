@@ -237,6 +237,31 @@ class WindowManager:
                       monitor_id, Rectangle.from_gdk(monitor_geom))
         return monitor_id, monitor_geom
 
+    def get_monitor_at_pointer(self) -> Tuple[int, Rectangle]:
+        """Get monitor ID and geometry where mouse pointer is located.
+
+        :returns: ``(monitor_id, geometry)``
+
+        .. note:: Requires GTK 3.20+ for the ``Gdk.Display.get_default_seat()``
+                  API.
+        """
+        # Get pointer position using GDK3 API (GTK 3.20+)
+        seat = self.gdk_display.get_default_seat()
+        pointer = seat.get_pointer()
+        _, x, y = pointer.get_position()
+
+        # Find which monitor contains this point
+        monitor_id = self.gdk_screen.get_monitor_at_point(x, y)
+        monitor_geom = Rectangle.from_gdk(
+            self.gdk_screen.get_monitor_geometry(monitor_id))
+
+        # TODO: Unit test this
+        monitor_geom *= self.gdk_screen.get_monitor_scale_factor(monitor_id)
+
+        logging.debug(" Pointer is on monitor %s, which has geometry %s",
+                      monitor_id, Rectangle.from_gdk(monitor_geom))
+        return monitor_id, monitor_geom
+
     def get_relevant_windows(self, workspace: Wnck.Workspace
                              ) -> Iterable[Wnck.Window]:
         """Wrapper for :meth:`Wnck.Screen.get_windows` that filters out windows

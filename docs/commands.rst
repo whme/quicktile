@@ -367,6 +367,18 @@ Move *all* windows to the previous monitor, as defined by the
 .. image:: diagrams/png/monitor-prev-all.png
    :alt: diagram
 
+``monitor-with-mouse``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Move the active window to the monitor where the mouse cursor is currently
+located. This is useful for quickly moving windows to the monitor you're
+actively working on.
+
+If the window is already on the same monitor as the mouse cursor, no action is
+taken.
+
+.. note:: Requires GTK 3.20+ for the ``Gdk.Display.get_default_seat()`` API.
+
 .. _workspace-go-*:
 
 Workspace-wise Navigation
